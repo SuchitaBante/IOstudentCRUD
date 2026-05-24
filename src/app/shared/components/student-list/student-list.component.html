@@ -1,0 +1,61 @@
+<div class="card mt-3">
+
+  <div class="card-body">
+
+    <div class="table-responsive">
+
+      <table class="table table-bordered">
+
+        <thead>
+
+          <tr>
+            <th>Sr No</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Course</th>
+            <th>isActive</th>
+            <th>Edit</th>
+            <th>Remove</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let std of getAllStudents; let i = index">
+
+            <td>{{i + 1}}</td>
+            <td>{{std.fname}}</td>
+            <td>{{std.email}}</td>
+            <td>{{std.contact}}</td>
+            <td>{{std.course}}</td>
+            <td>{{std.isActive ? 'Yes' : 'No'}}</td>
+
+            <td>
+              <button
+                class="btn btn-sm btn-primary"
+                (click)="onEditStudent(std)">
+                Edit
+              </button>
+            </td>
+
+            <td>
+              <button
+                class="btn btn-sm btn-danger"
+                (click)="onRemoveStudent(std.id)">
+                Remove
+              </button>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
